@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+.top-collection {
+  padding: 80px 40px;
+  background-color: #fff;
+  text-align: center;
+}
+
+/* ── Section Heading ── */
+.top-collection__title {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 2;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 20px;
+  display: inline-block;
+  position: relative;
+}
+
+.top-collection__title::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px; /* w-24 */
+  height: 2px;
+  background-color: #d4af37; /* brand-gold */
+}
+
+/* ── Bento / Alternating Grid ── */
+.top-collection__grid {
+  max-width: 1100px;
+  margin: 50px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 20px;
+}
+
+/* ── Card Base ── */
+.top-collection__card {
+  position: relative;
+  height: 300px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 35px;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.top-collection__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* ── Grid Spanning (Alternating Landscape/Portrait) ── */
+.top-collection__card--wigs {
+  grid-column: span 2; /* Landscape */
+}
+
+.top-collection__card--bundles {
+  grid-column: span 1; /* Narrower */
+}
+
+.top-collection__card--frontals {
+  grid-column: span 1; /* Narrower */
+}
+
+.top-collection__card--clipins {
+  grid-column: span 2; /* Landscape */
+}
+
+/* ── Gradient Overlay ── */
+.top-collection__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ── Text Content ── */
+.top-collection__content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+
+.top-collection__item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.top-collection__link {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fff;
+  padding-bottom: 4px;
+  transition: border-color 0.3s ease;
+}
+
+.top-collection__card:hover .top-collection__link {
+  border-color: #fff;
+}
+
+/* ── Per-Card Gradient Colors ── */
+.top-collection__card--wigs .top-collection__overlay {
+  background-image: url(../../assets/red.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.top-collection__card--bundles .top-collection__overlay {
+  background-image: url(../../assets/black.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.top-collection__card--frontals .top-collection__overlay {
+  background-image: url(../../assets/pink.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.top-collection__card--clipins .top-collection__overlay {
+  background-image: url(../../assets/white.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Clip-ins has a light overlay so text should be dark */
+.top-collection__card--clipins .top-collection__item-title,
+.top-collection__card--clipins .top-collection__link {
+  color: var(--color-text-dark, #1F140E);
+}
+
+.top-collection__card--clipins:hover .top-collection__link {
+  border-color: var(--color-text-dark, #1F140E);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .top-collection__item-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-collection {
+    padding: 50px 20px;
+  }
+
+  .top-collection__grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .top-collection__card--wigs {
+    grid-column: span 2;
+    height: 200px;
+  }
+
+  .top-collection__card--bundles {
+    grid-column: span 1;
+    height: 200px;
+  }
+
+  .top-collection__card--frontals {
+    grid-column: span 1;
+    height: 200px;
+  }
+
+  .top-collection__card--clipins {
+    grid-column: span 2;
+    height: 200px;
+  }
+
+  .top-collection__item-title {
+    font-size: 24px;
+  }
+
+  .top-collection__card {
+    padding: 20px;
+  }
+}
